@@ -1,0 +1,35 @@
+{
+  "name": "hedgefox-engine",
+  "productName": "HedgeFox Engine",
+  "version": "1.0.1",
+  "description": "An open-source, Dreams-inspired game creation engine: SDF sculpting, wireable gadgets, model & sound import, gamepad + mouse/keyboard editing, and standalone export to Windows, Android, iOS and the web.",
+  "license": "MIT",
+  "type": "module",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs --watch",
+    "serve": "node scripts/serve.mjs",
+    "start": "node scripts/build.mjs && electron .",
+    "desktop": "electron .",
+    "export": "node scripts/export-game.mjs",
+    "package-editor:win": "node scripts/build.mjs && electron-builder --win",
+    "docs": "node scripts/gen-docs.mjs"
+  },
+  "keywords": ["game-engine", "dreams", "sdf", "sculpting", "visual-scripting", "gamepad", "webgl2", "electron", "capacitor"],
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3",
+    "esbuild": "^0.24.0",
+    "playwright": "^1.63.0"
+  },
+  "build": {
+    "appId": "com.hedgefox.engine",
+    "productName": "HedgeFox Engine",
+    "files": ["dist/**", "desktop/**", "scripts/export-game.mjs", "scripts/lib/**", "package.json"],
+    "directories": { "output": "release" },
+    "win": { "target": ["nsis", "portable"] },
+    "mac": { "target": "dmg" },
+    "linux": { "target": "AppImage" }
+  }
+}

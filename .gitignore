@@ -1,0 +1,14 @@
+node_modules/
+build/
+exports/
+release/
+tests/out/
+tests/assets/
+native/launcher/web/
+# your own reference videos and the built launcher (the .exe goes on the Releases page)
+Large Videos/
+HedgeFox.exe
+
+# release downloads / zips kept next to the project
+HedgeFox-Engine-v*/
+HedgeFox-Engine-v*.zip
